@@ -35,13 +35,16 @@ def _public_user(user):
 
 
 def _set_session_cookie(response, token):
+    # Secure is forced on real HTTPS deployments (Render sets RENDER in env).
+    import os as _os
+    secure = config.COOKIE_SECURE or bool(_os.environ.get("RENDER"))
     response.set_cookie(
         key=config.COOKIE_NAME,
         value=token,
         max_age=config.ACCESS_TOKEN_DAYS * 86400,
         httponly=True,
         samesite="strict",
-        secure=config.COOKIE_SECURE,
+        secure=secure,
         path="/",
     )
 

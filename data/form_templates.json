@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "updated": "2026-11-04",
+  "templates": [
+    {
+      "id": "aadhaar-address-update",
+      "name": "Aadhaar address update",
+      "office": "Aadhaar Seva Kendra / UIDAI portal",
+      "fields": [
+        {"id": "full_name", "label": "Applicant's full name", "profile": "full_name", "required": true},
+        {"id": "aadhaar_no", "label": "Aadhaar number", "profile": "aadhaar_no", "required": true, "sensitive": true},
+        {"id": "mobile", "label": "Registered mobile number", "profile": "mobile", "required": true, "sensitive": true},
+        {"id": "email", "label": "Email (optional)", "profile": "email", "required": false, "sensitive": true},
+        {"id": "care_of", "label": "C/o (care of)", "profile": "guardian_name", "required": false},
+        {"id": "house", "label": "House / building / apartment", "profile": "house", "required": true},
+        {"id": "street", "label": "Street / road / lane", "profile": "street", "required": false},
+        {"id": "landmark", "label": "Landmark", "profile": "landmark", "required": false},
+        {"id": "area", "label": "Area / locality / sector", "profile": "area_locality", "required": false},
+        {"id": "village", "label": "Village / town / city", "profile": "city", "required": true},
+        {"id": "post_office", "label": "Post office", "profile": "post_office", "required": false},
+        {"id": "district", "label": "District", "profile": "district", "required": true},
+        {"id": "state", "label": "State", "profile": "state", "required": true},
+        {"id": "pincode", "label": "PIN code", "profile": "pincode", "required": true}
+      ],
+      "proofs": ["Electricity bill (not older than 3 months)", "Water bill", "Bank passbook or statement", "Registered rent agreement"]
+    },
+    {
+      "id": "pan-new",
+      "name": "PAN card (new, Form 49A)",
+      "office": "NSDL / UTIITSL centre or online",
+      "fields": [
+        {"id": "full_name", "label": "Full name", "profile": "full_name", "required": true},
+        {"id": "fathers_name", "label": "Father's name", "profile": "guardian_name", "required": true},
+        {"id": "dob", "label": "Date of birth", "profile": "dob", "required": true},
+        {"id": "mobile", "label": "Mobile number", "profile": "mobile", "required": true, "sensitive": true},
+        {"id": "email", "label": "Email ID", "profile": "email", "required": true, "sensitive": true},
+        {"id": "house", "label": "Flat / door / block no.", "profile": "house", "required": true},
+        {"id": "city", "label": "Town / city", "profile": "city", "required": true},
+        {"id": "state", "label": "State", "profile": "state", "required": true},
+        {"id": "pincode", "label": "PIN code", "profile": "pincode", "required": true},
+        {"id": "aadhaar_no", "label": "Aadhaar number (as ID proof)", "profile": "aadhaar_no", "required": true, "sensitive": true}
+      ],
+      "proofs": ["Aadhaar card copy", "Passport-size photograph", "Date of birth proof (birth certificate / 10th marksheet)"]
+    },
+    {
+      "id": "voter-id-form6",
+      "name": "Voter ID (new registration, Form 6)",
+      "office": "Election Commission (voters.eci.gov.in)",
+      "fields": [
+        {"id": "full_name", "label": "Your name", "profile": "full_name", "required": true},
+        {"id": "dob", "label": "Date of birth", "profile": "dob", "required": true},
+        {"id": "fathers_name", "label": "Father's / mother's name", "profile": "guardian_name", "required": true},
+        {"id": "house", "label": "House no.", "profile": "house", "required": true},
+        {"id": "street", "label": "Street / area / locality", "profile": "street", "required": false},
+        {"id": "city", "label": "Town / village", "profile": "city", "required": true},
+        {"id": "post_office", "label": "Post office", "profile": "post_office", "required": false},
+        {"id": "district", "label": "District", "profile": "district", "required": true},
+        {"id": "state", "label": "State", "profile": "state", "required": true},
+        {"id": "pincode", "label": "PIN code", "profile": "pincode", "required": true},
+        {"id": "email", "label": "Email ID", "profile": "email", "required": false, "sensitive": true},
+        {"id": "mobile", "label": "Mobile number", "profile": "mobile", "required": true, "sensitive": true}
+      ],
+      "proofs": ["Age proof (birth certificate / marksheet)", "Address proof", "Passport-size photograph"]
+    },
+    {
+      "id": "income-certificate",
+      "name": "Income certificate",
+      "office": "Tehsil office / e-Seva centre",
+      "fields": [
+        {"id": "full_name", "label": "Applicant's name", "profile": "full_name", "required": true},
+        {"id": "fathers_name", "label": "Father's / husband's name", "profile": "guardian_name", "required": true},
+        {"id": "dob", "label": "Date of birth", "profile": "dob", "required": true},
+        {"id": "house", "label": "House no.", "profile": "house", "required": false},
+        {"id": "city", "label": "Village / town", "profile": "city", "required": true},
+        {"id": "district", "label": "District", "profile": "district", "required": true},
+        {"id": "state", "label": "State", "profile": "state", "required": true},
+        {"id": "pincode", "label": "PIN code", "profile": "pincode", "required": false},
+        {"id": "mobile", "label": "Contact number", "profile": "mobile", "required": true, "sensitive": true}
+      ],
+      "proofs": ["Aadhaar card", "Ration card", "Salary slip / income proof of earning members", "Residence proof"]
+    },
+    {
+      "id": "bank-account-savings",
+      "name": "Savings bank account (opening form)",
+      "office": "Any bank branch",
+      "fields": [
+        {"id": "full_name", "label": "Full name", "profile": "full_name", "required": true},
+        {"id": "fathers_name", "label": "Father's / spouse's name", "profile": "guardian_name", "required": true},
+        {"id": "dob", "label": "Date of birth", "profile": "dob", "required": true},
+        {"id": "mobile", "label": "Mobile number", "profile": "mobile", "required": true, "sensitive": true},
+        {"id": "email", "label": "Email", "profile": "email", "required": false, "sensitive": true},
+        {"id": "house", "label": "House no. / flat", "profile": "house", "required": true},
+        {"id": "street", "label": "Street / locality", "profile": "street", "required": false},
+        {"id": "city", "label": "City / town", "profile": "city", "required": true},
+        {"id": "district", "label": "District", "profile": "district", "required": true},
+        {"id": "state", "label": "State", "profile": "state", "required": true},
+        {"id": "pincode", "label": "PIN code", "profile": "pincode", "required": true},
+        {"id": "aadhaar_no", "label": "Aadhaar number", "profile": "aadhaar_no", "required": true, "sensitive": true},
+        {"id": "pan_no", "label": "PAN (or Form 60 declaration)", "profile": "pan_no", "required": false, "sensitive": true},
+        {"id": "occupation", "label": "Occupation", "profile": "occupation", "required": false}
+      ],
+      "proofs": ["Aadhaar card", "PAN card", "2 passport-size photographs"]
+    },
+    {
+      "id": "ration-card-new",
+      "name": "Ration card (new)",
+      "office": "Food & Civil Supplies office",
+      "fields": [
+        {"id": "full_name", "label": "Head of family", "profile": "full_name", "required": true},
+        {"id": "fathers_name", "label": "Father's name", "profile": "guardian_name", "required": false},
+        {"id": "house", "label": "House no.", "profile": "house", "required": true},
+        {"id": "street", "label": "Street / locality", "profile": "street", "required": false},
+        {"id": "city", "label": "Town / village", "profile": "city", "required": true},
+        {"id": "district", "label": "District", "profile": "district", "required": true},
+        {"id": "state", "label": "State", "profile": "state", "required": true},
+        {"id": "pincode", "label": "PIN code", "profile": "pincode", "required": true},
+        {"id": "mobile", "label": "Mobile number", "profile": "mobile", "required": true, "sensitive": true},
+        {"id": "aadhaar_no", "label": "Aadhaar number (head)", "profile": "aadhaar_no", "required": true, "sensitive": true}
+      ],
+      "proofs": ["Aadhaar of all members", "Address proof", "Passport-size photograph of head", "Income proof (for APY/BPL category)"]
+    }
+  ]
+}

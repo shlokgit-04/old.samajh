@@ -141,6 +141,7 @@ def _tx():
 def init_db():
     with _tx() as conn:
         conn.executescript(SCHEMA)
+        init_profiles_table(conn)
 
 
 def reset_for_tests():
@@ -447,3 +448,79 @@ def export_user_data(user_id):
     for a in apps:
         a["events"] = list_events(a["id"])
     return {"user": user, "applications": apps, "scans": scans, "alerts": alerts}
+
+
+# ---------------------------------------------------------------- profiles
+# Client-encrypted autofill profiles. The server stores only an opaque
+# ciphertext blob produced in the browser (AES-GCM via WebCrypto, key derived
+# from the user's passphrase with PBKDF2 and never sent anywhere). The server
+# cannot decrypt these rows by design.
+
+def init_profiles_table(conn):
+    conn.executescript("""
+CREATE TABLE IF NOT EXISTS profiles (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    name TEXT NOT NULL DEFAULT '',
+    blob TEXT NOT NULL,
+    size INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_profiles_user ON profiles(user_id);
+""")
+
+
+def list_profiles(user_id):
+    with _tx() as conn:
+        cur = conn.execute(
+            "SELECT id, name, size, created_at, updated_at FROM profiles "
+            "WHERE user_id = ? ORDER BY updated_at DESC",
+            (user_id,),
+        )
+        return [dict(r) for r in cur.fetchall()]
+
+
+def get_profile(user_id, profile_id):
+    with _tx() as conn:
+        cur = conn.execute(
+            "SELECT id, name, blob, size, created_at, updated_at FROM profiles "
+            "WHERE id = ? AND user_id = ?",
+            (profile_id, user_id),
+        )
+        row = cur.fetchone()
+        return dict(row) if row else None
+
+
+def create_profile(user_id, name, blob, size):
+    ts = now_iso()
+    with _tx() as conn:
+        cur = conn.execute(
+            "INSERT INTO profiles (user_id, name, blob, size, created_at, updated_at) "
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (user_id, name, blob, size, ts, ts),
+        )
+        return cur.lastrowid
+
+
+def update_profile(user_id, profile_id, name, blob, size):
+    with _tx() as conn:
+        cur = conn.execute(
+            "UPDATE profiles SET name = ?, blob = ?, size = ?, updated_at = ? "
+            "WHERE id = ? AND user_id = ?",
+            (name, blob, size, now_iso(), profile_id, user_id),
+        )
+        return cur.rowcount > 0
+
+
+def delete_profile(user_id, profile_id):
+    with _tx() as conn:
+        cur = conn.execute("DELETE FROM profiles WHERE id = ? AND user_id = ?", (profile_id, user_id))
+        return cur.rowcount > 0
+
+
+def delete_all_profiles(user_id):
+    with _tx() as conn:
+        cur = conn.execute("DELETE FROM profiles WHERE user_id = ?", (user_id,))
+        return cur.rowcount

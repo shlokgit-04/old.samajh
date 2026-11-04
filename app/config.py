@@ -70,6 +70,7 @@ RATE_LIMITS = {
     "analyze": (20, 300),
     "chat": (40, 300),
     "pdf": (30, 300),
+    "vault": (60, 300),
 }
 
 SUPPORTED_LANGS = ("en", "hi", "mr", "ta", "te", "bn", "gu", "kn", "ml", "pa")

@@ -47,6 +47,7 @@
     <button class="tab" id="tab-forms" role="tab" aria-selected="false" aria-controls="panel-forms" data-i18n="tab.forms">Forms &amp; guide</button>
     <button class="tab" id="tab-track" role="tab" aria-selected="false" aria-controls="panel-track" data-i18n="tab.track">My paperwork</button>
     <button class="tab" id="tab-foryou" role="tab" aria-selected="false" aria-controls="panel-foryou" data-i18n="tab.foryou">For you</button>
+    <button class="tab" id="tab-autofill" role="tab" aria-selected="false" aria-controls="panel-autofill" data-i18n="tab.autofill">Auto-fill</button>
     <button class="tab" id="tab-centres" role="tab" aria-selected="false" aria-controls="panel-centres" data-i18n="tab.centres">Find a centre</button>
   </nav>
 
@@ -214,6 +215,64 @@
     </section>
 
     <!-- ============ FIND A CENTRE ============ -->
+    <!-- ============ AUTO-FILL ============ -->
+    <section class="panel" id="panel-autofill" role="tabpanel" aria-labelledby="tab-autofill" hidden>
+      <div class="autofill-grid">
+        <article class="autofill-card">
+          <header class="af-head">
+            <span class="af-badge" id="af-lock-badge" data-locked="true">Locked</span>
+            <h2 data-i18n="af.title">Auto-fill your forms</h2>
+            <p class="muted" data-i18n="af.subtitle">Your details stay in your browser, encrypted with your own passphrase. Fill any government form in one click without sending your documents anywhere.</p>
+          </header>
+
+          <div class="af-steps">
+            <div class="af-step" id="af-step-profile">
+              <h3><span class="af-num">1</span> <span data-i18n="af.profileTitle">Your secure profile</span></h3>
+              <div class="af-body" id="af-profile-body">
+                <p class="muted small" id="af-lock-hint">Create or unlock a profile with a passphrase. The passphrase never leaves this device.</p>
+                <div class="af-lock-row">
+                  <input type="password" id="af-passphrase" placeholder="Passphrase (min 8 characters)" autocomplete="off" />
+                  <button class="primary-btn" id="af-unlock-btn" type="button">Unlock / create</button>
+                </div>
+                <div id="af-profile-fields" hidden>
+                  <div class="af-fields-grid" id="af-fields-grid"></div>
+                  <div class="af-actions">
+                    <button class="primary-btn" id="af-save-btn" type="button">Save (encrypted)</button>
+                    <button class="link-btn" id="af-clear-btn" type="button" data-i18n="common.cancel">Clear</button>
+                    <span class="af-sync-note muted small" id="af-sync-note"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="af-step" id="af-step-form">
+              <h3><span class="af-num">2</span> <span data-i18n="af.formTitle">Pick a form</span></h3>
+              <div class="af-body">
+                <select id="af-template-select" aria-label="Form template"><option value="">Loading templates…</option></select>
+                <div id="af-proof-note" class="muted small"></div>
+              </div>
+            </div>
+
+            <div class="af-step" id="af-step-fill">
+              <h3><span class="af-num">3</span> <span data-i18n="af.fillTitle">Fill &amp; use</span></h3>
+              <div class="af-body" id="af-fill-body">
+                <div class="af-fill-grid" id="af-fill-grid"></div>
+                <div class="af-actions">
+                  <button class="primary-btn" id="af-copy-btn" type="button" disabled>Copy all values</button>
+                  <button class="link-btn" id="af-print-btn" type="button" disabled>Printable filled sheet</button>
+                  <button class="link-btn" id="af-download-btn" type="button" disabled>Download (JSON, still encrypted-safe)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="af-privacy-strip" id="af-privacy-strip">
+            <strong>Privacy by design:</strong> values are encrypted on this device (AES-256-GCM, key from your passphrase, PBKDF2). The server only ever stores ciphertext it cannot open. Confidential fields are masked until you tap reveal.
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="panel" id="panel-centres" role="tabpanel" aria-labelledby="tab-centres" hidden>
       <div class="centres-wrap">
         <h2 data-i18n="centres.title">Where do I have to go?</h2>
@@ -362,5 +421,6 @@
   <div class="toast" id="toast" hidden></div>
 
   <script type="module" src="/app.js"></script>
+  <script type="module" src="/autofill.js"></script>
 </body>
 </html>

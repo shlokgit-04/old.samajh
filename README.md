@@ -43,6 +43,20 @@ Remove Gemma and the reading/chat features stop working; everything else
   documents or URLs.
 - One-click **checklist PDF** per form, in your language.
 
+### Auto-fill forms — privacy by design
+- Build a **secure profile** once (name, address, Aadhaar, PAN, phone, bank
+  details...): values are encrypted **in your browser** with AES-256-GCM using
+  a key derived from your own passphrase (PBKDF2-SHA256, 250,000 iterations).
+  The passphrase and the key never leave the device.
+- Pick a form template (Aadhaar address update, PAN Form 49A, voter ID Form 6,
+  income certificate, bank account, ration card) and the app maps your values
+  onto every field **locally**: copy them, print a filled sheet, or download a
+  local copy. No confidential value is ever sent to the server or the AI.
+- Optionally sync the profile across devices as **client-encrypted ciphertext**
+  (`/api/vault/profiles`): the server stores opaque blobs it cannot open.
+- Sensitive values are **masked on screen** until you tap reveal, with the same
+  masking engine (`app/redact.py`) available server-side.
+
 ### My paperwork — the process tracker
 - Track every application as a small state machine (started → documents
   gathered → submitted → under review → action needed → approved/rejected →

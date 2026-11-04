@@ -13,7 +13,9 @@ from fastapi.staticfiles import StaticFiles
 from . import config, store
 from .gemini_client import GemmaClient, NoKeysConfigured, PoolExhausted
 from .routes_auth import router as auth_router
+from .routes_autofill import router as autofill_router
 from .routes_docs import router as docs_router
+from .routes_vault import router as vault_router
 from .routes_pdf import router as pdf_router
 from .routes_reco import router as reco_router
 from .routes_scans import router as scans_router
@@ -102,6 +104,8 @@ async def privacy():
         "retention_days": config.SCAN_RETENTION_DAYS,
         "no_plaintext_documents": True,
         "no_sale_of_data": True,
+        "autofill": "client_side_only",
+        "client_encrypted_profiles": True,
         "right_to_export": "/api/auth/export",
         "right_to_erasure": "DELETE /api/auth/me",
         "notes": [
@@ -109,6 +113,9 @@ async def privacy():
             "Sessions are httpOnly, SameSite=Strict cookies.",
             "Uploaded documents are encrypted per user (Fernet, HKDF-derived keys).",
             f"Scans auto-delete after {config.SCAN_RETENTION_DAYS} days, or the moment you delete them.",
+            "Autofill profiles are encrypted in YOUR browser with a key made from your passphrase; "
+            "the server stores only ciphertext it cannot open.",
+            "Confidential values used by autofill never leave your device unencrypted.",
             "You can export everything or erase everything from the Account panel.",
         ],
     }
@@ -116,6 +123,8 @@ async def privacy():
 
 app.include_router(auth_router)
 app.include_router(docs_router)
+app.include_router(autofill_router)
+app.include_router(vault_router)
 app.include_router(scans_router)
 app.include_router(tracker_router)
 app.include_router(reco_router)
